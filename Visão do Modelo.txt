@@ -1,0 +1,23 @@
+Definiçãode Ambito (Sistema) - gestão do exercicio fisico
+Edentificação de Atores - 
+ cliente
+ Gestor do sistema
+
+Objetivos
+Client
+	-Workout diario (aleatorio ou por escolha)
+	-Crianção de workout persenalizados.
+	-gestão do exercicios feitos ao longo do tempo (grafico e num informatorio)
+	-defenir objetivos (diarios, semanais, mensais)
+ 
+Gestor do sistema
+	-Atualisa/adiciona os dados dos exercicios fisicos
+	-Analise do uso do clientes.
+	-Defenir workouts predefenidos
+	
+	
+caso de utilização com cenários alternativos (esplicar o que fazer com as execeções)
+
+Guia - slides 5
+Elaboração da
+Especificação de Requisitos
