@@ -10,7 +10,7 @@ Client
 	-gestão do exercicios feitos ao longo do tempo (grafico e num informatorio)
 	-defenir objetivos (diarios, semanais, mensais)
  
-Gestor do sistema
+Personal Trainers
 	-Atualisa/adiciona os dados dos exercicios fisicos
 	-Analise do uso do clientes.
 	-Defenir workouts predefenidos
