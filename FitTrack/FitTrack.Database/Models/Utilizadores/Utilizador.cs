@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 
-namespace FitTrack.Database.Models;
+namespace FitTrack.Database.Models.Utilizadores;
 
 public abstract class Utilizador : IdentityUser<int> //int indentifica o tipo do id
 {

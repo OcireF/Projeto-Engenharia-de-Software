@@ -1,5 +1,5 @@
 using FitTrack.Database;
-using FitTrack.Database.Models;
+using FitTrack.Database.Models.Utilizadores;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
