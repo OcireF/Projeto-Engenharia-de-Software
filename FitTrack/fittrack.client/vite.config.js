@@ -52,6 +52,10 @@ export default defineConfig({
                 secure: false
             }
         },
+        '^/api': {
+            target,
+            secure: false
+        },
         port: parseInt(env.DEV_SERVER_PORT || '58603'),
         https: {
             key: fs.readFileSync(keyFilePath),
