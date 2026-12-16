@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="fittrack.client/fittrack.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="FitTrack.Database/FitTrack.Database.csproj" />
+  <Project Path="FitTrack.Server/FitTrack.Server.csproj" />
+</Solution>
