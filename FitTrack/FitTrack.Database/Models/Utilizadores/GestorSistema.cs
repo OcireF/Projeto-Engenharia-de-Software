@@ -6,6 +6,6 @@ namespace FitTrack.Database.Models.Utilizadores
 {
     public sealed class GestorSistema : Utilizador
     {
-
+        //public List<GestorAcao> Acoes { get; set; } = [];
     }
 }

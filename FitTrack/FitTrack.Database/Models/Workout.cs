@@ -1,8 +1,7 @@
 ﻿using FitTrack.Database.Models.Utilizadores;
-using System;
-using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Text;
 
 namespace FitTrack.Database.Models
 {
