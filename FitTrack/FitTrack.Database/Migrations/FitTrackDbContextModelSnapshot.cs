@@ -22,6 +22,36 @@ namespace FitTrack.Database.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("FitTrack.Database.Models.ExecucaoWorkout", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateOnly>("DataRealizado")
+                        .HasColumnType("date");
+
+                    b.Property<string>("NomeWorkout")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("WorkoutId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
+
+                    b.HasIndex("WorkoutId");
+
+                    b.ToTable("ExecucaoWorkout");
+                });
+
             modelBuilder.Entity("FitTrack.Database.Models.Exercicio", b =>
                 {
                     b.Property<int>("Id")
@@ -34,36 +64,139 @@ namespace FitTrack.Database.Migrations
                         .HasColumnType("boolean");
 
                     b.Property<string>("Descricao")
-                        .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
 
-                    b.Property<string>("GrupoMuscular")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<int>("GrupoMuscular")
+                        .HasColumnType("integer");
 
                     b.Property<string>("ImagemPath")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("Instrucoes")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
-                    b.Property<string>("Name")
+                    b.Property<string>("Nome")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(25)
+                        .HasColumnType("character varying(25)");
 
-                    b.Property<int>("PesonalTrainerId")
+                    b.Property<int>("PersonalTrainerId")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("PesonalTrainerId");
+                    b.HasIndex("PersonalTrainerId", "Nome")
+                        .IsUnique();
 
                     b.ToTable("Exercicios");
                 });
 
-            modelBuilder.Entity("FitTrack.Database.Models.Utilizador", b =>
+            modelBuilder.Entity("FitTrack.Database.Models.ExercicioWorkout", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("DuracaoSegundos")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ExercicioId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Ordem")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("Repeticoes")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Series")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("WorkoutId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExercicioId");
+
+                    b.HasIndex("WorkoutId", "Ordem")
+                        .IsUnique();
+
+                    b.ToTable("ExercicioWorkout");
+                });
+
+            modelBuilder.Entity("FitTrack.Database.Models.Inscricao", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("DataPedido")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Estado")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PersonalTrainerId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
+
+                    b.HasIndex("PersonalTrainerId");
+
+                    b.ToTable("Inscricao");
+                });
+
+            modelBuilder.Entity("FitTrack.Database.Models.Templates.Objetivo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Meta")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Resumo")
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)");
+
+                    b.Property<int>("TipoPrazo")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("TipoWorkout")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
+
+                    b.ToTable("Objetivo");
+                });
+
+            modelBuilder.Entity("FitTrack.Database.Models.Utilizadores.Utilizador", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -77,6 +210,14 @@ namespace FitTrack.Database.Migrations
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
                         .HasColumnType("text");
+
+                    b.Property<string>("Discriminator")
+                        .IsRequired()
+                        .HasMaxLength(21)
+                        .HasColumnType("character varying(21)");
+
+                    b.Property<DateTime?>("EliminarEm")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Email")
                         .HasMaxLength(256)
@@ -132,6 +273,47 @@ namespace FitTrack.Database.Migrations
                         .HasDatabaseName("UserNameIndex");
 
                     b.ToTable("AspNetUsers", (string)null);
+
+                    b.HasDiscriminator<string>("Discriminator").HasValue("Utilizador");
+
+                    b.UseTphMappingStrategy();
+                });
+
+            modelBuilder.Entity("FitTrack.Database.Models.Workout", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("Categoria")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<int>("PersonalTrainerId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("Publico")
+                        .HasColumnType("boolean");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PersonalTrainerId");
+
+                    b.ToTable("Workout");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<int>", b =>
@@ -266,15 +448,108 @@ namespace FitTrack.Database.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("FitTrack.Database.Models.Exercicio", b =>
+            modelBuilder.Entity("FitTrack.Database.Models.Utilizadores.Cliente", b =>
                 {
-                    b.HasOne("FitTrack.Database.Models.Utilizador", "Utilizador")
-                        .WithMany()
-                        .HasForeignKey("PesonalTrainerId")
+                    b.HasBaseType("FitTrack.Database.Models.Utilizadores.Utilizador");
+
+                    b.HasDiscriminator().HasValue("Cliente");
+                });
+
+            modelBuilder.Entity("FitTrack.Database.Models.Utilizadores.PersonalTrainer", b =>
+                {
+                    b.HasBaseType("FitTrack.Database.Models.Utilizadores.Utilizador");
+
+                    b.HasDiscriminator().HasValue("PersonalTrainer");
+                });
+
+            modelBuilder.Entity("FitTrack.Database.Models.ExecucaoWorkout", b =>
+                {
+                    b.HasOne("FitTrack.Database.Models.Utilizadores.Cliente", "Cliente")
+                        .WithMany("Execucoes")
+                        .HasForeignKey("ClienteId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Utilizador");
+                    b.HasOne("FitTrack.Database.Models.Workout", "Workout")
+                        .WithMany()
+                        .HasForeignKey("WorkoutId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cliente");
+
+                    b.Navigation("Workout");
+                });
+
+            modelBuilder.Entity("FitTrack.Database.Models.Exercicio", b =>
+                {
+                    b.HasOne("FitTrack.Database.Models.Utilizadores.PersonalTrainer", "PersonalTrainer")
+                        .WithMany("Exercicios")
+                        .HasForeignKey("PersonalTrainerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("PersonalTrainer");
+                });
+
+            modelBuilder.Entity("FitTrack.Database.Models.ExercicioWorkout", b =>
+                {
+                    b.HasOne("FitTrack.Database.Models.Exercicio", "Exercicio")
+                        .WithMany()
+                        .HasForeignKey("ExercicioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FitTrack.Database.Models.Workout", "Workout")
+                        .WithMany("Exercicios")
+                        .HasForeignKey("WorkoutId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Exercicio");
+
+                    b.Navigation("Workout");
+                });
+
+            modelBuilder.Entity("FitTrack.Database.Models.Inscricao", b =>
+                {
+                    b.HasOne("FitTrack.Database.Models.Utilizadores.Cliente", "Cliente")
+                        .WithMany("Inscricoes")
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FitTrack.Database.Models.Utilizadores.PersonalTrainer", "PersonalTrainer")
+                        .WithMany("Inscricoes")
+                        .HasForeignKey("PersonalTrainerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cliente");
+
+                    b.Navigation("PersonalTrainer");
+                });
+
+            modelBuilder.Entity("FitTrack.Database.Models.Templates.Objetivo", b =>
+                {
+                    b.HasOne("FitTrack.Database.Models.Utilizadores.Cliente", "Cliente")
+                        .WithMany("Objetivos")
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cliente");
+                });
+
+            modelBuilder.Entity("FitTrack.Database.Models.Workout", b =>
+                {
+                    b.HasOne("FitTrack.Database.Models.Utilizadores.PersonalTrainer", "PersonalTrainer")
+                        .WithMany("Workouts")
+                        .HasForeignKey("PersonalTrainerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("PersonalTrainer");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
@@ -288,7 +563,7 @@ namespace FitTrack.Database.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<int>", b =>
                 {
-                    b.HasOne("FitTrack.Database.Models.Utilizador", null)
+                    b.HasOne("FitTrack.Database.Models.Utilizadores.Utilizador", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -297,7 +572,7 @@ namespace FitTrack.Database.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<int>", b =>
                 {
-                    b.HasOne("FitTrack.Database.Models.Utilizador", null)
+                    b.HasOne("FitTrack.Database.Models.Utilizadores.Utilizador", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -312,7 +587,7 @@ namespace FitTrack.Database.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("FitTrack.Database.Models.Utilizador", null)
+                    b.HasOne("FitTrack.Database.Models.Utilizadores.Utilizador", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -321,11 +596,34 @@ namespace FitTrack.Database.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<int>", b =>
                 {
-                    b.HasOne("FitTrack.Database.Models.Utilizador", null)
+                    b.HasOne("FitTrack.Database.Models.Utilizadores.Utilizador", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("FitTrack.Database.Models.Workout", b =>
+                {
+                    b.Navigation("Exercicios");
+                });
+
+            modelBuilder.Entity("FitTrack.Database.Models.Utilizadores.Cliente", b =>
+                {
+                    b.Navigation("Execucoes");
+
+                    b.Navigation("Inscricoes");
+
+                    b.Navigation("Objetivos");
+                });
+
+            modelBuilder.Entity("FitTrack.Database.Models.Utilizadores.PersonalTrainer", b =>
+                {
+                    b.Navigation("Exercicios");
+
+                    b.Navigation("Inscricoes");
+
+                    b.Navigation("Workouts");
                 });
 #pragma warning restore 612, 618
         }

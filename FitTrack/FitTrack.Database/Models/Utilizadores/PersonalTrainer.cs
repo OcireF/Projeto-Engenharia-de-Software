@@ -8,6 +8,6 @@ namespace FitTrack.Database.Models.Utilizadores
     {
         public List<Exercicio> Exercicios { get; set; } = [];
         public List<Workout> Workouts { get; set; } = [];
-        //public List<Inscricao> Inscricoes { get; set; } = [];
+        public List<Inscricao> Inscricoes { get; set; } = [];
     }
 }
