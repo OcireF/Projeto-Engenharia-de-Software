@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FitTrack.Server.Services
 {
-    public class InscricoesService(InscricoesRepository IncRep)
+    public class InscricoesService(InscricoesRepository IncRep, PersonalTrainersRepository PtRep)
     {
         public async Task CreateInscricao(int clienteId, int ptId)
         {
@@ -14,7 +14,7 @@ namespace FitTrack.Server.Services
             if (atual != null)
                 throw new InvalidOperationException("O cliente já tem uma inscrição pendente ou ativa");
 
-            var ptAtivo = await IncRep.IsPersonalTrainerAtive(ptId);
+            var ptAtivo = await PtRep.IsPersonalTrainerAtive(ptId);
             if(!ptAtivo)
                 throw new InvalidOperationException("O PT não existe ou não está ativo");
 
@@ -27,7 +27,33 @@ namespace FitTrack.Server.Services
             //TODO: email pt
         }
 
+        public async Task CancelarInscricao(int clienteId)
+        {
+            var inscricao = await IncRep.GetInscricaoAtualDoCliente(clienteId);
+            if (inscricao == null) throw new InvalidOperationException("Sem inscrição");
 
+            inscricao.Estado = EstadoInscricao.Cancelada; // R23: o PT perde acesso, o histórico mantém-se
+            await IncRep.Update(inscricao);
+        }
+
+        public async Task<Inscricao> GetInscricaoAtual(int clienteId)
+        {
+            var inscricao = await IncRep.GetInscricaoAtualDoCliente(clienteId);
+            if (inscricao == null) throw new InvalidOperationException("Sem inscrição");
+
+            return inscricao;
+        }
+
+
+        //Personal Trainer Services
+        public async Task<List<Inscricao>> GetPendentesPt(int ptId)
+        {
+            return await IncRep.GetPendentesDoPtAsync(ptId);
+        }
+        public async Task<List<Inscricao>> GetAtivasPt(int ptId)
+        {
+            return await IncRep.GetAtivasDoPtAsync(ptId);
+        }
         public async Task AceitarInscricao(int inscricaoId, int ptId)
         {
             var inscricao = await IncRep.GetByIdAsync(inscricaoId);
@@ -48,15 +74,6 @@ namespace FitTrack.Server.Services
                 throw new InvalidOperationException("Pedido inválido");
 
             inscricao.Estado = EstadoInscricao.Recusada;
-            await IncRep.Update(inscricao);
-        }
-
-        public async Task CancelarInscricao(int clienteId)
-        {
-            var inscricao = await IncRep.GetInscricaoAtualDoCliente(clienteId);
-            if (inscricao == null) throw new InvalidOperationException("Sem inscrição");
-
-            inscricao.Estado = EstadoInscricao.Cancelada; // R23: o PT perde acesso, o histórico mantém-se
             await IncRep.Update(inscricao);
         }
     }

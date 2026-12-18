@@ -26,5 +26,8 @@ public sealed class FitTrackDbContext : IdentityDbContext<Utilizador, IdentityRo
     public DbSet<Objetivo> Objetivos => Set<Objetivo>();
 
     //entre Clientes e PersonalTrainers
-    public DbSet<Inscricao> Inscricoes => Set<Inscricao>(); 
+    public DbSet<Inscricao> Inscricoes => Set<Inscricao>();
+    
+    //Gestor
+    public DbSet<GestorSistema> GestoresSistema => Set<GestorSistema>();
 }

@@ -9,7 +9,7 @@ namespace FitTrack.Server
         public static async Task SeedAsync(FitTrackDbContext db, IPasswordHasher<Utilizador> hasher)
         {
             // Só semeia se a BD ainda estiver vazia
-            if (db.Clientes.Any()) return;
+            if (db.Clientes.Any() || db.PersonalTrainers.Any() || db.GestoresSistema.Any()) return;
 
             // 1. Roles
             var roles = new[] { "Cliente", "PersonalTrainer", "GestorSistema" }
@@ -18,12 +18,12 @@ namespace FitTrack.Server
             db.Roles.AddRange(roles);
 
             // 2. Utilizadores
-            //var gestor = CriarUser<GestorSistema>("gestor@fittrack.com", "Gestor#123", hasher);
-            
             var cliente = CriarUser<Cliente>("cliente@fittrack.com", "Cliente#123", hasher);
             db.Clientes.Add(cliente);
             var pt = CriarUser<PersonalTrainer>("pt@fittrack.com", "Trainer#123", hasher);
             db.PersonalTrainers.Add(pt);
+            var gestor = CriarUser<GestorSistema>("gestor@fittrack.com", "Gestor#123", hasher);
+            db.GestoresSistema.Add(gestor);
 
             //db.Users.AddRange(gestor, pt, cliente);
 
@@ -31,7 +31,7 @@ namespace FitTrack.Server
 
             // 3. Ligar utilizadores às roles
             db.UserRoles.AddRange(
-                //new IdentityUserRole<int> { UserId = gestor.Id, RoleId = roles.First(r => r.Name == "GestorSistema").Id },
+                new IdentityUserRole<int> { UserId = gestor.Id, RoleId = roles.First(r => r.Name == "GestorSistema").Id },
                 new IdentityUserRole<int> { UserId = pt.Id, RoleId = roles.First(r => r.Name == "PersonalTrainer").Id },
                 new IdentityUserRole<int> { UserId = cliente.Id, RoleId = roles.First(r => r.Name == "Cliente").Id });
 

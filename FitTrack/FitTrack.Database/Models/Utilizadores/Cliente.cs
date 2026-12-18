@@ -10,9 +10,6 @@ namespace FitTrack.Database.Models.Utilizadores
     {
         public List<Objetivo> Objetivos { get; set; } = [];
         public List<ExecucaoWorkout> Execucoes { get; set; } = [];
-        /*public Inscricao? Inscricoes { get; set; } //Inscrição ativa/espera
-        public List<Inscricao> InscricoesExpiradas { get; set; } = [];*/
-
         public List<Inscricao> Inscricoes { get; set; } = [];   // todas, de qualquer estado
 
         // Conveniência, não é coluna da BD

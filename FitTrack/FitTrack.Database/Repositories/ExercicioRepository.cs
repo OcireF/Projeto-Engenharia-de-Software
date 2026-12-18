@@ -11,5 +11,11 @@ namespace FitTrack.Database.Repositories
     public class ExercicioRepository(FitTrackDbContext db) : RepositoryBase<Exercicio>(db)
     {
         protected override DbSet<Exercicio> DataBase => _db.Exercicios;
+
+        public async Task<Exercicio?> GetByIdAndPtId(int exeId, int ptId)
+        {
+            return await DataBase
+                .FirstOrDefaultAsync(e => e.Id == exeId && e.PersonalTrainerId == ptId);
+        }
     }
 }
