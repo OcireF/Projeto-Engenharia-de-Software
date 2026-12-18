@@ -6,40 +6,52 @@ namespace FitTrack.Server.Services
 {
     public class InscricoesService(InscricoesRepository IncRep)
     {
-        public bool CreateInscricao(int clienteId, int ptId)
+        public async Task CreateInscricao(int clienteId, int ptId)
         {
             // R20: um cliente só pode estar inscrito num PT de cada vez
-            var atual = IncRep.GetInscricaoAtualDoCliente(clienteId);
+            var atual = await IncRep.GetInscricaoAtualDoCliente(clienteId);
             if (atual != null)
                 throw new InvalidOperationException("O cliente já tem uma inscrição pendente ou ativa");
 
-            Inscricao Inscricao = new Inscricao
+            Inscricao inscricao = new Inscricao
             {
                 ClienteId = clienteId,
                 PersonalTrainerId = ptId
             };
-            var results = IncRep.Add(Inscricao);
+            await IncRep.AddAsync(inscricao);
             //TODO: email pt
-            return results;
         }
 
-        public void AceitarInscricao(int inscricaoId, int ptId)
+        public async Task AceitarInscricao(int inscricaoId, int ptId)
         {
-            var inscricao = IncRep.Get(inscricaoId);
+            var inscricao = await IncRep.GetByIdAsync(inscricaoId);
             if (inscricao == null || inscricao.PersonalTrainerId != ptId || inscricao.Estado != EstadoInscricao.Pendente)
                 throw new InvalidOperationException("Pedido inválido");
 
+            if (inscricao.DataPedido < DateTime.UtcNow.AddHours(-24))
+                throw new InvalidOperationException("O pedido expirou");
+
             inscricao.Estado = EstadoInscricao.Ativa;
-            IncRep.Update(inscricao);
+            await IncRep.Update(inscricao);
         }
 
-        public void CancelarInscricao(int clienteId)
+        public async Task RecusarInscricao(int inscricaoId, int ptId)
         {
-            var inscricao = IncRep.GetInscricaoAtualDoCliente(clienteId);
+            var inscricao = await IncRep.GetByIdAsync(inscricaoId);
+            if (inscricao == null || inscricao.PersonalTrainerId != ptId || inscricao.Estado != EstadoInscricao.Pendente)
+                throw new InvalidOperationException("Pedido inválido");
+
+            inscricao.Estado = EstadoInscricao.Recusada;
+            await IncRep.Update(inscricao);
+        }
+
+        public async Task CancelarInscricao(int clienteId)
+        {
+            var inscricao = await IncRep.GetInscricaoAtualDoCliente(clienteId);
             if (inscricao == null) throw new InvalidOperationException("Sem inscrição");
 
             inscricao.Estado = EstadoInscricao.Cancelada; // R23: o PT perde acesso, o histórico mantém-se
-            IncRep.Update(inscricao);
+            await IncRep.Update(inscricao);
         }
     }
 }

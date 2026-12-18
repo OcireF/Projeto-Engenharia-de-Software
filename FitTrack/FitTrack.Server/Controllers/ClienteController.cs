@@ -50,7 +50,8 @@ namespace FitTrack.Server.Controllers
             if (!int.TryParse(idTexto, out var clienteId)) //verifica o id se não for um int da Unauthorized
                 return Unauthorized();
 
-            return InsService.CreateInscricao(clienteId, ptId);
+            await InsService.CreateInscricao(clienteId, ptId);
+            return Ok(true);
         }
 
         /*public ActionResult<Cliente> GetCliente(int ClientId)

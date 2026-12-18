@@ -49,7 +49,7 @@ namespace FitTrack.Database.Migrations
 
                     b.HasIndex("WorkoutId");
 
-                    b.ToTable("ExecucaoWorkout");
+                    b.ToTable("ExecucaoWorkouts");
                 });
 
             modelBuilder.Entity("FitTrack.Database.Models.Exercicio", b =>
@@ -127,7 +127,7 @@ namespace FitTrack.Database.Migrations
                     b.HasIndex("WorkoutId", "Ordem")
                         .IsUnique();
 
-                    b.ToTable("ExercicioWorkout");
+                    b.ToTable("ExercicioWorkouts");
                 });
 
             modelBuilder.Entity("FitTrack.Database.Models.Inscricao", b =>
@@ -156,7 +156,7 @@ namespace FitTrack.Database.Migrations
 
                     b.HasIndex("PersonalTrainerId");
 
-                    b.ToTable("Inscricao");
+                    b.ToTable("Inscricoes");
                 });
 
             modelBuilder.Entity("FitTrack.Database.Models.Templates.Objetivo", b =>
@@ -193,7 +193,7 @@ namespace FitTrack.Database.Migrations
 
                     b.HasIndex("ClienteId");
 
-                    b.ToTable("Objetivo");
+                    b.ToTable("Objetivos");
                 });
 
             modelBuilder.Entity("FitTrack.Database.Models.Utilizadores.Utilizador", b =>
@@ -313,7 +313,7 @@ namespace FitTrack.Database.Migrations
 
                     b.HasIndex("PersonalTrainerId");
 
-                    b.ToTable("Workout");
+                    b.ToTable("Workouts");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<int>", b =>

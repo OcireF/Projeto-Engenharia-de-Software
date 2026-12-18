@@ -12,12 +12,40 @@ namespace FitTrack.Database.Repositories
     {
         protected override DbSet<Inscricao> DataBase => _db.Inscricoes;
 
-        public Inscricao? GetInscricaoAtualDoCliente(int clienteId)
+        public async Task<Inscricao?> GetInscricaoAtualDoCliente(int clienteId)
         {
-            return _db.Inscricoes.FirstOrDefault(i =>
+            return await _db.Inscricoes.FirstOrDefaultAsync(i =>
                 i.ClienteId == clienteId &&
                 (i.Estado == EstadoInscricao.Pendente || i.Estado == EstadoInscricao.Ativa)
             );
+        }
+        public async Task<Inscricao?> GetByIdAsync(int id)
+        {
+            return await _db.Inscricoes.FindAsync(id);
+        }
+
+        // Pedidos pendentes recebidos por um PT (para AceitarInscricao/RecusarInscricao)
+        public async Task<List<Inscricao>> GetPendentesDoPtAsync(int ptId)
+        {
+            return await _db.Inscricoes
+                .Where(i => i.PersonalTrainerId == ptId && i.Estado == EstadoInscricao.Pendente)
+                .ToListAsync();
+        }
+
+        // Clientes ativos de um PT (para GetClients)
+        public async Task<List<Inscricao>> GetAtivasDoPtAsync(int ptId)
+        {
+            return await _db.Inscricoes
+                .Where(i => i.PersonalTrainerId == ptId && i.Estado == EstadoInscricao.Ativa)
+                .ToListAsync();
+        }
+
+        // Pendentes mais antigas que o limite (R21.1: 24h)
+        public async Task<List<Inscricao>> GetPendentesExpiradasAsync(DateTime limite)
+        {
+            return await _db.Inscricoes
+                .Where(i => i.Estado == EstadoInscricao.Pendente && i.DataPedido < limite)
+                .ToListAsync();
         }
     }
 }

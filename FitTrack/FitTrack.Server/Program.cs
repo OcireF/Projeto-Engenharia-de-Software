@@ -1,6 +1,7 @@
 using FitTrack.Database;
 using FitTrack.Database.Models.Utilizadores;
 using FitTrack.Database.Repositories;
+using FitTrack.Server;
 using FitTrack.Server.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -61,6 +62,17 @@ builder.Services.AddOpenApi(options =>
 
 //EXECTUTION
 var app = builder.Build();
+
+// Seed (só em desenvolvimento)
+if (app.Environment.IsDevelopment())
+{
+    using var scope = app.Services.CreateScope();
+    var sp = scope.ServiceProvider;
+
+    var db = sp.GetRequiredService<FitTrackDbContext>();
+    await db.Database.MigrateAsync();
+    await DbSeeder.SeedAsync(db, sp.GetRequiredService<IPasswordHasher<Utilizador>>());
+}
 
 app.UseDefaultFiles();
 app.MapStaticAssets();

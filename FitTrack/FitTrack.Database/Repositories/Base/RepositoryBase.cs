@@ -14,7 +14,7 @@ namespace FitTrack.Database.Repositories.Base
         }
         protected abstract DbSet<T> DataBase { get; }
 
-        public IQueryable<T> GetALL() //get all T
+        public async Task<IQueryable<T>> GetALL() //get all T
         {
             return DataBase.AsQueryable();
         }
@@ -22,22 +22,22 @@ namespace FitTrack.Database.Repositories.Base
         {
             return DataBase.Find(id);
         }
-        public bool Add(T dados) //add rows
+        public async Task<bool> AddAsync(T dados) //add rows
         {
             DataBase.Add(dados);
-            int changes = _db.SaveChanges();
+            int changes = await _db.SaveChangesAsync();
             return changes > 0;
         }
-        public bool Update(T dados) //update rows
+        public async Task<bool> Update(T dados) //update rows
         {
             DataBase.Update(dados);
-            int changes = _db.SaveChanges();
+            int changes = await _db.SaveChangesAsync();
             return changes > 0;
         }
-        public bool Delete(T dados) //deletes rows
+        public async Task<bool> Delete(T dados) //deletes rows
         {
             DataBase.Remove(dados);
-            int changes = _db.SaveChanges();
+            int changes = await _db.SaveChangesAsync();
             return changes > 0;
         }
     }
