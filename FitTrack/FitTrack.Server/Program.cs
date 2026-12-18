@@ -1,7 +1,10 @@
 using FitTrack.Database;
 using FitTrack.Database.Models.Utilizadores;
+using FitTrack.Database.Repositories;
+using FitTrack.Server.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,9 +22,44 @@ builder.Services.AddIdentityApiEndpoints<Utilizador>()
     .AddEntityFrameworkStores<FitTrackDbContext>();
 builder.Services.AddAuthorization();
 
-builder.Services.AddControllers();
-builder.Services.AddOpenApi();
+builder.Services
+    .AddScoped<ClientesRepository>()
+    .AddScoped<ExercicioRepository>()
+    .AddScoped<InscricoesRepository>()
+    .AddScoped<PersonalTrainersRepository>()
+    .AddScoped<WorkoutRepository>();
 
+builder.Services.AddScoped<InscricoesService>();
+
+
+builder.Services.AddControllers();
+builder.Services.AddOpenApi(options =>
+{
+    options.AddDocumentTransformer((document, context, ct) =>
+    {
+        document.Components ??= new OpenApiComponents();
+        document.Components.SecuritySchemes = new Dictionary<string, IOpenApiSecurityScheme>
+        {
+            ["Bearer"] = new OpenApiSecurityScheme
+            {
+                Type = SecuritySchemeType.Http,
+                Scheme = "bearer"
+            }
+        };
+
+        document.Security =
+        [
+            new OpenApiSecurityRequirement
+            {
+                [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+            }
+        ];
+
+        return Task.CompletedTask;
+    });
+});
+
+//EXECTUTION
 var app = builder.Build();
 
 app.UseDefaultFiles();
@@ -31,6 +69,11 @@ app.MapStaticAssets();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/openapi/v1.json", "FitTrack v1");
+        options.RoutePrefix = "swagger";
+    });
 }
 
 app.UseHttpsRedirection();

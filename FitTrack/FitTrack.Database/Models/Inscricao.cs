@@ -1,6 +1,7 @@
 ﻿using FitTrack.Database.Models.Utilizadores;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Text;
 
 namespace FitTrack.Database.Models
@@ -8,6 +9,7 @@ namespace FitTrack.Database.Models
     public enum EstadoInscricao { Pendente, Ativa, Recusada, Expirada, Cancelada }
     public sealed class Inscricao
     {
+        [Key]
         public int Id { get; set; }
         public int ClienteId { get; set; }
         public int PersonalTrainerId { get; set; }

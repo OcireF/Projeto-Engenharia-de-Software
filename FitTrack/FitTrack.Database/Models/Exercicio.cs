@@ -17,7 +17,6 @@ namespace FitTrack.Database.Models
         public int Id { get; set; } //key primaria (automatico sem Index)
         [ForeignKey(nameof(PersonalTrainer))]
         public int PersonalTrainerId { get; set; }                   // R13 pessoal ao PersonalTrainer
-        public PersonalTrainer PersonalTrainer { get; set; } = null!;
 
         [Required, StringLength(25, MinimumLength = 3)]              // R11 entre 3 a 25
         public string Nome { get; set; } = "";
@@ -33,5 +32,8 @@ namespace FitTrack.Database.Models
         public string? ImagemPath { get; set; }                      // R11.1: imagem opcional
 
         public bool Ativo { get; set; } = true;
+
+        //associados
+        public PersonalTrainer PersonalTrainer { get; set; } = null!;
     }
 }
