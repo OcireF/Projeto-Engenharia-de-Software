@@ -12,10 +12,10 @@ namespace FitTrack.Database.Repositories
     {
         protected override DbSet<Exercicio> DataBase => _db.Exercicios;
 
-        public async Task<Exercicio?> GetByIdAndPtId(int exeId, int ptId)
+        /*public async Task<Exercicio?> GetByIdAndPtId(int exeId, int ptId)
         {
             return await DataBase
                 .FirstOrDefaultAsync(e => e.Id == exeId && e.PersonalTrainerId == ptId);
-        }
+        }*/
     }
 }

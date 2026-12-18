@@ -12,12 +12,12 @@ namespace FitTrack.Database.Repositories
     {
         protected override DbSet<Workout> DataBase => _db.Workouts;
 
-        public async Task<Workout?> GetByIdAndPtId(int workId, int ptId) //getWorkout
+        /*public async Task<Workout?> GetByIdAndPtId(int workId, int ptId) //getWorkout
         {
             return await DataBase
                 .FirstOrDefaultAsync(w =>
                     w.Id == workId &&
                     w.PersonalTrainerId == ptId); //(w.PersonalTrainerId == ptId || w.Publico));
-        }
+        }*/
     }
 }
