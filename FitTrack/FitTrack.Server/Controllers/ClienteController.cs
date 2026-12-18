@@ -44,14 +44,41 @@ namespace FitTrack.Server.Controllers
 
         // POST api/clients/inscricao
         [HttpPost("inscricao")]
-        public async Task<ActionResult<bool>> CriarInscricao([FromBody]int ptId)
+        public async Task<ActionResult> CriarInscricao(int ptId) //maybe use [FromBody]
+        {
+            var idTexto = User.FindFirstValue(ClaimTypes.NameIdentifier); //pega o indentificador do cliente
+            if (!int.TryParse(idTexto, out var clienteId)) //verifica o id se não for um int da Unauthorized
+                return Unauthorized();
+            try
+            {
+                await InsService.CreateInscricao(clienteId, ptId);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+
+            return Ok();
+        }
+
+        // POST api/clients/inscricao
+        [HttpPost("cancelarInscricao")]
+        public async Task<ActionResult> CancelarInscricao() 
         {
             var idTexto = User.FindFirstValue(ClaimTypes.NameIdentifier); //pega o indentificador do cliente
             if (!int.TryParse(idTexto, out var clienteId)) //verifica o id se não for um int da Unauthorized
                 return Unauthorized();
 
-            await InsService.CreateInscricao(clienteId, ptId);
-            return Ok(true);
+            try
+            {
+                await InsService.CancelarInscricao(clienteId);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+
+            return Ok();
         }
 
         /*public ActionResult<Cliente> GetCliente(int ClientId)

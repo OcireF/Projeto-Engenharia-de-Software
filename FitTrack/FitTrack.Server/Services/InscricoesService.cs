@@ -1,6 +1,7 @@
 ﻿using FitTrack.Database.Models;
 using FitTrack.Database.Models.Utilizadores;
 using FitTrack.Database.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 namespace FitTrack.Server.Services
 {
@@ -13,6 +14,10 @@ namespace FitTrack.Server.Services
             if (atual != null)
                 throw new InvalidOperationException("O cliente já tem uma inscrição pendente ou ativa");
 
+            var ptAtivo = await IncRep.IsPersonalTrainerAtive(ptId);
+            if(!ptAtivo)
+                throw new InvalidOperationException("O PT não existe ou não está ativo");
+
             Inscricao inscricao = new Inscricao
             {
                 ClienteId = clienteId,
@@ -21,6 +26,7 @@ namespace FitTrack.Server.Services
             await IncRep.AddAsync(inscricao);
             //TODO: email pt
         }
+
 
         public async Task AceitarInscricao(int inscricaoId, int ptId)
         {

@@ -11,6 +11,7 @@ namespace FitTrack.Database.Repositories
     public class InscricoesRepository(FitTrackDbContext db) : RepositoryBase<Inscricao>(db)
     {
         protected override DbSet<Inscricao> DataBase => _db.Inscricoes;
+        protected DbSet<PersonalTrainer> PTdataBase => _db.PersonalTrainers;
 
         public async Task<Inscricao?> GetInscricaoAtualDoCliente(int clienteId)
         {
@@ -46,6 +47,11 @@ namespace FitTrack.Database.Repositories
             return await _db.Inscricoes
                 .Where(i => i.Estado == EstadoInscricao.Pendente && i.DataPedido < limite)
                 .ToListAsync();
+        }
+
+        public async Task<bool> IsPersonalTrainerAtive(int ptId)
+        {
+            return await PTdataBase.AnyAsync(pt => pt.Id == ptId);
         }
     }
 }
