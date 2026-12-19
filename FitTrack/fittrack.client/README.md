@@ -1,16 +1,29 @@
-# React + Vite
+# FitTrack.client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend React/Vite da aplicação FitTrack. A interface disponibiliza os fluxos do Cliente e do Personal Trainer implementados pela API.
 
-Currently, two official plugins are available:
+## Executar
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Inicia a API ASP.NET Core e, na pasta `fittrack.client`, executa:
 
-## React Compiler
+```sh
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+O servidor Vite encaminha `/api` para o backend configurado pelo projeto ASP.NET. A autenticação usa o endpoint Identity `/api/auth/login` e guarda o token bearer localmente no navegador.
 
-## Expanding the ESLint configuration
+## Contas de demonstração
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Em ambiente de desenvolvimento, a API cria estas contas:
+
+- Cliente: `cliente@fittrack.com` / `Cliente#123`
+- Personal Trainer: `pt@fittrack.com` / `Trainer#123`
+
+## Funcionalidades e limites da API
+
+- Cliente: consulta treinos públicos e do seu Personal Trainer, regista treinos concluídos, consulta histórico e gere pedidos de inscrição.
+- Personal Trainer: cria e remove exercícios e treinos, gere pedidos e consulta histórico dos clientes ativos.
+- Os objetivos são guardados apenas no navegador porque ainda não existe endpoint de objetivos.
+- O registo com atribuição do perfil Cliente/Personal Trainer e a listagem de Personal Trainers ainda não estão expostos pela API. A página de acesso informa essa limitação.
+- As páginas de GestorSistema estão reservadas e vazias, conforme definido para esta entrega.
