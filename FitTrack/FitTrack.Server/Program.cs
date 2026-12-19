@@ -28,11 +28,13 @@ builder.Services
     .AddScoped<ExercicioRepository>()
     .AddScoped<InscricoesRepository>()
     .AddScoped<PersonalTrainersRepository>()
-    .AddScoped<WorkoutRepository>();
+    .AddScoped<WorkoutRepository>()
+    .AddScoped<HistoricoRepository>();
 
 builder.Services
     .AddScoped<InscricoesService>()
-    .AddScoped<GerirCatalogoService>();
+    .AddScoped<GerirCatalogoService>()
+    .AddScoped<HistoricoService>();
 
 
 builder.Services.AddControllers();

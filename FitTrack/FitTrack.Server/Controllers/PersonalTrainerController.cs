@@ -15,10 +15,12 @@ namespace FitTrack.Server.Controllers
     {
         private InscricoesService InsService;
         private GerirCatalogoService CatalogoService;
-        public PersonalTrainerController(InscricoesService InsService, GerirCatalogoService CatalogoService)
+        private HistoricoService historicoService;
+        public PersonalTrainerController(InscricoesService InsService, GerirCatalogoService CatalogoService, HistoricoService historicoService)
         {
             this.InsService = InsService;
             this.CatalogoService = CatalogoService;
+            this.historicoService = historicoService;
         }
         #region Exercicios
         [HttpGet("exercicio/{exeid:int}")]
@@ -256,6 +258,30 @@ namespace FitTrack.Server.Controllers
                 return BadRequest(ex.Message);
             }
             return Ok();
+        }
+        #endregion
+
+        #region clientes
+        // GET api/personalTrainer/clientes/{clienteId}/historico
+        [HttpGet("clientes/{clienteId:int}/historico")]
+        public async Task<ActionResult<List<ExecucaoWorkoutDto>>> GetHistoricoCliente(int clienteId) //GetHistoricoCliente
+        {
+            int? ptId = GetPtId();
+            if (ptId == null) return Unauthorized();
+
+            try
+            {
+                var historico = await historicoService.GetClientHistorico(ptId.Value, clienteId);
+                return Ok(historico);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return StatusCode(StatusCodes.Status403Forbidden, ex.Message);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
         #endregion
 

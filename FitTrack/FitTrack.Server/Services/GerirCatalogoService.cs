@@ -196,6 +196,7 @@ namespace FitTrack.Server.Services
         }
         #endregion
 
+        //Cliente
         public async Task<List<WorkoutDto>> GetWorkoutsDoPtDoCliente(int clienteId)
         {
             var inscricaoAtual = await InsService.GetInscricaoAtual(clienteId);
