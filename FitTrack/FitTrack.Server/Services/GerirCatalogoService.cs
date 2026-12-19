@@ -213,7 +213,8 @@ namespace FitTrack.Server.Services
 
         public async Task<WorkoutDto> GetRandomWorkout(int clienteId)
         {
-            var workouts = await WorkRep.GetDisponiveisParaCliente(clienteId);
+            var inscricaoAtual = await InsService.GetInscricaoAtual(clienteId);
+            var workouts = await WorkRep.GetDisponiveisParaCliente(inscricaoAtual.PersonalTrainerId);
             if (workouts == null || workouts.Count == 0)
                 throw new InvalidOperationException("Não existem workouts disponíveis.");
 

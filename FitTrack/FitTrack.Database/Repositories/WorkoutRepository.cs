@@ -37,14 +37,14 @@ namespace FitTrack.Database.Repositories
         public async Task<List<Workout>> GetAllPublicWorkouts()
         {
             return await ComExercicios()
-                .Where(w => w.Publico)
+                .Where(w => w.Publico == true)
                 .ToListAsync();
         }
 
-        public async Task<List<Workout>> GetDisponiveisParaCliente(int? ptId)
+        public async Task<List<Workout>> GetDisponiveisParaCliente(int ptId)
         {
             return await ComExercicios()
-                .Where(w => w.Publico || (ptId != null && w.PersonalTrainerId == ptId))
+                .Where(w => w.Publico == true || w.PersonalTrainerId == ptId)
                 .ToListAsync();
         }
     }
