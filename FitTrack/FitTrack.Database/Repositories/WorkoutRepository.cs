@@ -1,10 +1,6 @@
 ﻿using FitTrack.Database.Models;
-using FitTrack.Database.Models.Utilizadores;
 using FitTrack.Database.Repositories.Base;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace FitTrack.Database.Repositories
 {
@@ -19,5 +15,37 @@ namespace FitTrack.Database.Repositories
                     w.Id == workId &&
                     w.PersonalTrainerId == ptId); //(w.PersonalTrainerId == ptId || w.Publico));
         }*/
+
+        public async Task<bool> ExisteNome(int ptId, String workName)
+        {
+            return await DataBase.AnyAsync(e => e.PersonalTrainerId == ptId && e.Nome == workName);
+        }
+
+        private IQueryable<Workout> ComExercicios() =>
+            DataBase
+                .AsNoTracking()
+                .Include(w => w.Exercicios.OrderBy(ew => ew.Ordem))
+            .       ThenInclude(ew => ew.Exercicio);
+
+        public async Task<List<Workout>> GetAllWorkoutsFromPt(int ptId)
+        {
+            return await ComExercicios()
+                .Where(w => w.PersonalTrainerId == ptId)
+                .ToListAsync();
+        }
+
+        public async Task<List<Workout>> GetAllPublicWorkouts()
+        {
+            return await ComExercicios()
+                .Where(w => w.Publico)
+                .ToListAsync();
+        }
+
+        public async Task<List<Workout>> GetDisponiveisParaCliente(int? ptId)
+        {
+            return await ComExercicios()
+                .Where(w => w.Publico || (ptId != null && w.PersonalTrainerId == ptId))
+                .ToListAsync();
+        }
     }
 }

@@ -14,35 +14,71 @@ namespace FitTrack.Server.Controllers
     [Authorize(Roles = "Cliente")]
     public class ClienteController : Controller
     {
-        private ClientesRepository userRep;
+        //private ClientesRepository userRep;
         private InscricoesService InsService;
+        private GerirCatalogoService CatalgoService;
 
-        public ClienteController(ClientesRepository userRep, InscricoesService InsService)
+        public ClienteController(InscricoesService InsService, GerirCatalogoService CatalgoService)
         {
-            this.userRep = userRep;
             this.InsService = InsService;
         }
 
-
-        // GET api/cliente/workouts
-        /*[HttpGet("workouts")] // do PT com inscrição ativa (R15)
-        public async Task<ActionResult<List<Workout>>> GetWorkouts()
+        #region getWorkouts
+        [HttpGet("workouts/pt")]
+        public async Task<ActionResult<List<WorkoutDto>>> GetWorkoutsDoPtDoCliente()
         {
-            var idTexto = User.FindFirstValue(ClaimTypes.NameIdentifier); //pega o indentificador do cliente
-            if (!int.TryParse(idTexto, out var clienteId)) //verifica o id se não for um int da Unauthorized
-                return Unauthorized();
+            int? clienteId = GetClienteId();
+            if (clienteId == null) return Unauthorized();
 
-            var cliente = userRep.GetUser(clienteId);
-            if(cliente == null)
-                return Unauthorized();
+            List<WorkoutDto> workouts;
 
-            //TODO: pegar o pt do cliente
+            try
+            {
+                workouts = await CatalgoService.GetWorkoutsDoPtDoCliente(clienteId.Value);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
 
+            return Ok(workouts);
+        }
 
-        }*/
-        // GET api/cliente/historico
-        //public bool Check
+        [HttpGet("workouts/publicos")]
+        public async Task<ActionResult<List<WorkoutDto>>> GetWorkoutsPublicos()
+        {
+            try
+            {
+                var workouts = await CatalgoService.GetWorkoutsPublicos();
+                return Ok(workouts);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
 
+        [HttpGet("workouts/random")]
+        public async Task<ActionResult<WorkoutDto>> GetRandomWorkout()
+        {
+            int? clienteId = GetClienteId();
+            if (clienteId == null) return Unauthorized();
+
+            WorkoutDto workout;
+            try
+            {
+                workout = await CatalgoService.GetRandomWorkout(clienteId.Value);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+
+            return Ok(workout);
+        }
+        #endregion
+
+        #region inscricao
         //GET api/clients/inscricao
         [HttpGet("inscricao")]
         public async Task<ActionResult<InscricaoClienteDTO>> GetInscricaoAtual() //GetInscricaoAtual
@@ -101,15 +137,7 @@ namespace FitTrack.Server.Controllers
 
             return Ok();
         }
-
-        /*public ActionResult<Cliente> GetCliente(int ClientId)
-        {
-            var idTexto = User.FindFirstValue(ClaimTypes.NameIdentifier); //pega o indentificador do cliente
-            if (!int.TryParse(idTexto, out var clienteId)) //verifica o id se não for um int da Unauthorized
-                return Unauthorized();
-
-            return userRep.Get(clienteId);
-        }*/
+        #endregion
 
         private int? GetClienteId() //get ClienteId para verificar se é "Unauthorized"
         {

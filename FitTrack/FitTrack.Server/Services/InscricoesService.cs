@@ -1,6 +1,7 @@
 ﻿using FitTrack.Database.Models;
 using FitTrack.Database.Models.Utilizadores;
 using FitTrack.Database.Repositories;
+using FitTrack.Server.DTOs;
 using Microsoft.EntityFrameworkCore;
 
 namespace FitTrack.Server.Services
@@ -29,8 +30,8 @@ namespace FitTrack.Server.Services
 
         public async Task CancelarInscricao(int clienteId)
         {
-            var inscricao = await IncRep.GetInscricaoAtualDoCliente(clienteId);
-            if (inscricao == null) throw new InvalidOperationException("Sem inscrição");
+            var inscricao = await GetInscricaoAtual(clienteId); //IncRep.GetInscricaoAtualDoCliente(clienteId);
+            //if (inscricao == null) throw new InvalidOperationException("Sem inscrição");
 
             inscricao.Estado = EstadoInscricao.Cancelada; // R23: o PT perde acesso, o histórico mantém-se
             await IncRep.Update(inscricao);

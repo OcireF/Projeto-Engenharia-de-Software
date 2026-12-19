@@ -17,5 +17,24 @@ namespace FitTrack.Database.Repositories
             return await DataBase
                 .FirstOrDefaultAsync(e => e.Id == exeId && e.PersonalTrainerId == ptId);
         }*/
+
+        public bool ExisteNome(int ptId, String exeName)
+        {
+            return DataBase.Any(e => e.PersonalTrainerId == ptId && e.Nome == exeName);
+        }
+
+        public async Task<List<Exercicio>> GetAllExercicosFromPt(int ptId)
+        {
+            return await DataBase
+                .Where(e => e.PersonalTrainerId == ptId)
+                .ToListAsync();
+        }
+
+        public async Task<List<Exercicio>> GetByIdsDoPt(int ptId, List<int> ids)
+        {
+            return await DataBase
+                .Where(e => e.PersonalTrainerId == ptId && ids.Contains(e.Id))
+                .ToListAsync();
+        }
     }
 }

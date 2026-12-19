@@ -14,11 +14,179 @@ namespace FitTrack.Server.Controllers
     public class PersonalTrainerController : Controller
     {
         private InscricoesService InsService;
-        public PersonalTrainerController(InscricoesService InsService)
+        private GerirCatalogoService CatalogoService;
+        public PersonalTrainerController(InscricoesService InsService, GerirCatalogoService CatalogoService)
         {
             this.InsService = InsService;
+            this.CatalogoService = CatalogoService;
+        }
+        #region Exercicios
+        [HttpGet("exercicio/{exeid:int}")]
+        public async Task<IActionResult> GetExercicio(int exeid)
+        {
+            int? ptId = GetPtId();
+            if (ptId == null) return Unauthorized();
+            try
+            {
+                var exe = await CatalogoService.GetExercicioPtById(exeid, ptId.Value);
+                return Ok(exe);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
+        [HttpGet("CatalogoExercicios")] //GetALL
+        public async Task<IActionResult> GetAllExercicios()
+        {
+            int? ptId = GetPtId();
+            if (ptId == null) return Unauthorized();
+            try
+            {
+                var Exercicios = await CatalogoService.GetExercicioPtById(ptId.Value);
+                return Ok(Exercicios);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPost("exercicio")]
+        public async Task<IActionResult> CriarExercicio(CriarExercicioDto dto)
+        {
+            int? ptId = GetPtId();
+            if (ptId == null) return Unauthorized();
+            try
+            {
+                var exe = await CatalogoService.CreateExercicioPt(ptId.Value, dto);
+                return CreatedAtAction(nameof(GetExercicio), new { exeid = exe.Id }, exe);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPut("exercicio/{exeid:int}")]
+        public async Task<IActionResult> AtualizarExercicio(int exeid, CriarExercicioDto dto)
+        {
+            int? ptId = GetPtId();
+            if (ptId == null) return Unauthorized();
+            try
+            {
+                var exe = await CatalogoService.UpdateExercicioPt(exeid, ptId.Value, dto);
+                return Ok(exe);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpDelete("exercicio/{exeid:int}")]
+        public async Task<IActionResult> RemoverExercicio(int exeid)
+        {
+            int? ptId = GetPtId();
+            if (ptId == null) return Unauthorized();
+
+            try
+            {
+                await CatalogoService.DeleteExercicioPt(exeid, ptId.Value);
+                return NoContent();   // erro 204
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+        #endregion
+
+        #region workouts
+        [HttpGet("workout/{exeid:int}")]
+        public async Task<IActionResult> GetWorkout(int exeid)
+        {
+            int? ptId = GetPtId();
+            if (ptId == null) return Unauthorized();
+            try
+            {
+                var exe = await CatalogoService.GetWorkoutPtById(exeid, ptId.Value);
+                return Ok(exe);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpGet("CatalogoWorkouts")] //GetALL
+        public async Task<IActionResult> GetAllWorkouts()
+        {
+            int? ptId = GetPtId();
+            if (ptId == null) return Unauthorized();
+            try
+            {
+                var Workouts = await CatalogoService.GetWorkoutsPt(ptId.Value);
+                return Ok(Workouts);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPost("workout")]
+        public async Task<IActionResult> CriarWorkout(CriarWorkoutDto dto)
+        {
+            int? ptId = GetPtId();
+            if (ptId == null) return Unauthorized();
+            try
+            {
+                var exe = await CatalogoService.CreateWorkoutPt(ptId.Value, dto);
+                return CreatedAtAction(nameof(GetWorkout), new { exeid = exe.Id }, exe);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPut("workout/{exeid:int}")]
+        public async Task<IActionResult> AtualizarWorkout(int exeid, CriarWorkoutDto dto)
+        {
+            int? ptId = GetPtId();
+            if (ptId == null) return Unauthorized();
+            try
+            {
+                var exe = await CatalogoService.UpdateWorkoutPt(exeid, ptId.Value, dto);
+                return Ok(exe);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpDelete("workout/{exeid:int}")]
+        public async Task<IActionResult> RemoverWorkout(int exeid)
+        {
+            int? ptId = GetPtId();
+            if (ptId == null) return Unauthorized();
+
+            try
+            {
+                await CatalogoService.DeleteWorkoutPt(exeid, ptId.Value);
+                return NoContent();   // erro 204
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+        #endregion
+
+        #region inscricoes
         [HttpGet("inscricoesPendentes")]
         public async Task<ActionResult<List<InscricaoAoPtDTO>>> GetInscricoesPendentes()
         {
@@ -56,7 +224,7 @@ namespace FitTrack.Server.Controllers
         }
 
 
-        [HttpPost("aceitarInscricao")]
+        [HttpPost("aceitarInscricao/{inscricaoId:int}")]
         public async Task<ActionResult> AceitarInscricao(int inscricaoId) //AceitarInscricao
         {
             int? ptId = GetPtId();
@@ -73,7 +241,7 @@ namespace FitTrack.Server.Controllers
             return Ok();
         }
 
-        [HttpPost("recusarInscricao")]
+        [HttpPost("recusarInscricao/{inscricaoId:int}")]
         public async Task<ActionResult> RecusarInscricao(int inscricaoId) //RecusarInscricao
         {
             int? ptId = GetPtId();
@@ -89,6 +257,7 @@ namespace FitTrack.Server.Controllers
             }
             return Ok();
         }
+        #endregion
 
         private int? GetPtId() //get PtId para verificar se é "Unauthorized"
         {

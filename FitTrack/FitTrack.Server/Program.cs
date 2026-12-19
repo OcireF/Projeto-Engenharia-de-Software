@@ -30,7 +30,9 @@ builder.Services
     .AddScoped<PersonalTrainersRepository>()
     .AddScoped<WorkoutRepository>();
 
-builder.Services.AddScoped<InscricoesService>();
+builder.Services
+    .AddScoped<InscricoesService>()
+    .AddScoped<GerirCatalogoService>();
 
 
 builder.Services.AddControllers();
