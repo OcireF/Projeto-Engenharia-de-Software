@@ -41,7 +41,7 @@ export default function LoginView({ onLogin, onSignUp }) {
         <div className="auth-promo">
           <p className="eyebrow">O teu ritmo. A tua evolução.</p>
           <h1>Treina com intenção. Acompanha cada conquista.</h1>
-          <p>Um espaço simples para aproximar atletas e personal trainers, treino após treino.</p>
+          <p>Um espaço simples para aproximar atletas e personal trainers na criação de Workouts.</p>
         </div>
         <div className="auth-stat"><span className="stat-line" /><span>Mais consistência, um dia de cada vez.</span></div>
       </section>

@@ -26,6 +26,7 @@ namespace FitTrack.Database.Models
         public int Series { get; set; }
 
         [Range(1, 100)]                        // R14.1 1 a 100 repeticoes
+        // R14.1 (parcial): séries/repetições têm validação; falta garantir exclusivamente repetições OU duração em todas as operações.
         public int? Repeticoes { get; set; }
 
         [Range(1, int.MaxValue)]

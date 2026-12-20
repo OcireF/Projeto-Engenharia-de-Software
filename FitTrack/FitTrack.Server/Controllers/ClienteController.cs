@@ -82,6 +82,19 @@ namespace FitTrack.Server.Controllers
         #endregion
 
         #region inscricao
+        // GET api/clients/personaltrainers
+
+        [HttpGet("personaltrainers")]
+        public async Task<ActionResult<List<PersonalTrainerDto>>> GetPersonalTrainersAtivos()
+        {
+            int? clienteId = GetClienteId();
+            if (clienteId == null) return Unauthorized();
+
+            var pts = await InsService.GetPersonalTrainersAtivos();
+
+            return Ok(pts);
+        }
+
         //GET api/clients/inscricao
         [HttpGet("inscricao")]
         public async Task<ActionResult<InscricaoClienteDTO>> GetInscricaoAtual() //GetInscricaoAtual

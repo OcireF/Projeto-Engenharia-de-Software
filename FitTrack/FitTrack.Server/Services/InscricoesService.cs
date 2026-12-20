@@ -8,6 +8,14 @@ namespace FitTrack.Server.Services
 {
     public class InscricoesService(InscricoesRepository IncRep, PersonalTrainersRepository PtRep)
     {
+        public async Task<List<PersonalTrainerDto>> GetPersonalTrainersAtivos()
+        {
+            return (await PtRep.GetALL())
+                    .Where(pt => pt.State == AccountState.ativada)
+                    .Select(u => new PersonalTrainerDto(u.Id, u.Email))
+                    .ToList();
+        }
+
         public async Task CreateInscricao(int clienteId, int ptId)
         {
             // R20: um cliente só pode estar inscrito num PT de cada vez
@@ -55,6 +63,8 @@ namespace FitTrack.Server.Services
         {
             return await IncRep.GetAtivasDoPtAsync(ptId);
         }
+        // R21 (parcial): existe estado Pendente e não dá acesso ao PT até aceitar; falta enviar notificação por mail.
+        // R21.1 (parcial): aceitar rejeita pedidos com mais de 24 horas, mas não expira pedidos automaticamente nem persiste Expirada.
         public async Task AceitarInscricao(int inscricaoId, int ptId)
         {
             var inscricao = await IncRep.GetByIdAsync(inscricaoId);

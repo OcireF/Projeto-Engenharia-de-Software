@@ -29,7 +29,7 @@ namespace FitTrack.Database.Models
         [Required, StringLength(100, MinimumLength = 10)]            // R11: 10 a 100 caracters
         public string Instrucoes { get; set; } = "";
 
-        public string? ImagemPath { get; set; }                      // R11.1: imagem opcional
+        public string? ImagemPath { get; set; }                      // R11.1 (não implementado): falta validar JPG/PNG e tamanho máximo de 2 MB
 
         public bool Ativo { get; set; } = true;
 

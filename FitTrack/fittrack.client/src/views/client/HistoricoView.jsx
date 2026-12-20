@@ -23,14 +23,14 @@ export default function HistoricoView({ token }) {
 
   return (
     <section>
-      <PageHeading eyebrow="Consistência é progresso" title="Histórico" description="Os treinos que concluíste ficam guardados aqui." action={<span className="count-badge">{history.length} {history.length === 1 ? 'treino' : 'treinos'}</span>} />
+      <PageHeading eyebrow="Consistência é progresso" title="Histórico" description="Os Workouts que concluíste ficam guardados aqui." action={<span className="count-badge">{history.length} {history.length === 1 ? 'Workout' : 'Workouts'}</span>} />
       <Alert>{error}</Alert>
-      {loading ? <Loading label="A carregar histórico..." /> : history.length === 0 ? <EmptyState title="O teu primeiro treino começa aqui">Quando marcares um treino como concluído, vais encontrá-lo nesta lista.</EmptyState> : (
+      {loading ? <Loading label="A carregar histórico..." /> : history.length === 0 ? <EmptyState title="O teu primeiro Workout começa aqui">Quando marcares um Workout como concluído, vais encontrá-lo nesta lista.</EmptyState> : (
         <div className="panel history-panel">
-          <div className="history-table-head"><span>Treino</span><span>Data de conclusão</span></div>
+          <div className="history-table-head"><span>Workout</span><span>Data de conclusão</span></div>
           {history.map((item) => (
             <div className="history-row" key={item.id}>
-              <div className="history-workout"><span className="history-icon">✓</span><div><strong>{item.nomeWorkout}</strong><span className="muted">Treino concluído</span></div></div>
+              <div className="history-workout"><span className="history-icon">✓</span><div><strong>{item.nomeWorkout}</strong><span className="muted">Workout concluído</span></div></div>
               <time dateTime={item.dataRealizado}>{new Date(`${item.dataRealizado}T00:00:00`).toLocaleDateString('pt-PT', { day: '2-digit', month: 'long', year: 'numeric' })}</time>
             </div>
           ))}

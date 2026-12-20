@@ -8,6 +8,6 @@ namespace FitTrack.Server.DTOs
         [StringLength(50)] string? Descricao,
         GrupoMuscular GrupoMuscular,
         [Required, StringLength(100, MinimumLength = 10)] string Instrucoes,
-        string? ImagemPath   // TODO: this sould send a image and the value saved be the path
+        string? ImagemPath   // R11.1 (não implementado): falta validar tipo JPG/PNG e tamanho máximo de 2 MB
     );
 }

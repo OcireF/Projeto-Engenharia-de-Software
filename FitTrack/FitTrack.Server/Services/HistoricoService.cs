@@ -32,6 +32,7 @@ namespace FitTrack.Server.Services
             return ToDto(execucao);
         }
 
+        // R27 (implementado parcialmente): o cliente obtém o seu histórico e o PT só obtém históricos de clientes ativos.
         public async Task<List<ExecucaoWorkoutDto>> GetHistorico(int clienteId)
         {
             var lista = await historicoRep.GetHistoricoCliente(clienteId);
@@ -48,6 +49,6 @@ namespace FitTrack.Server.Services
         }
 
         private static ExecucaoWorkoutDto ToDto(ExecucaoWorkout e) =>
-            new(e.Id, e.WorkoutId, e.NomeWorkout, e.DataRealizado);
+            new(e.Id, e.WorkoutId.Value, e.NomeWorkout, e.DataRealizado);
     }
 }

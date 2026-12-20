@@ -16,14 +16,14 @@ const SESSION_KEY = 'fittrack:session';
 
 const navigation = {
   Cliente: [
-    { id: 'workouts', label: 'Escolher treino', icon: '⌁', component: EscolherWorkoutView },
+    { id: 'workouts', label: 'Escolher Workouts', icon: '⌁', component: EscolherWorkoutView },
     { id: 'history', label: 'Histórico', icon: '◷', component: HistoricoView },
     { id: 'goals', label: 'Objetivos', icon: '◎', component: ObjetivosView },
     { id: 'trainer', label: 'Personal Trainer', icon: '↗', component: InscreverPTView },
   ],
   PersonalTrainer: [
     { id: 'exercises', label: 'Exercícios', icon: '▦', component: ExerciciosView },
-    { id: 'workouts', label: 'Treinos', icon: '⌁', component: WorkoutView },
+    { id: 'workouts', label: 'Workouts', icon: '⌁', component: WorkoutView },
     { id: 'clients', label: 'Clientes', icon: '♧', component: ClientesDataView },
   ],
 };
@@ -94,11 +94,11 @@ function App() {
       </aside>
 
       <main className="main-area">
-        <header className="topbar"><div className="breadcrumb"><span>FitTrack</span><span aria-hidden="true">/</span><strong>{activeItem.label}</strong></div><div className="topbar-actions"><span className="online-dot" /> Plataforma de treino <span className="topbar-divider" /> <span className="today-date">{new Date().toLocaleDateString('pt-PT', { weekday: 'short', day: 'numeric', month: 'short' })}</span></div></header>
+        <header className="topbar"><div className="breadcrumb"><span>FitTrack</span><span aria-hidden="true">/</span><strong>{activeItem.label}</strong></div><div className="topbar-actions"><span className="online-dot" /> Plataforma de Workouts <span className="topbar-divider" /> <span className="today-date">{new Date().toLocaleDateString('pt-PT', { weekday: 'short', day: 'numeric', month: 'short' })}</span></div></header>
         <div className="page-content">
           {notice && <Alert tone="success" onDismiss={() => setNotice('')}>{notice}</Alert>}
           <Page token={session.token} email={session.email} onNotify={setNotice} />
-          <footer className="page-footer"><span>FitTrack <span className="brand-dot">.</span></span><span>O teu treino, a tua evolução.</span></footer>
+          <footer className="page-footer"><span>FitTrack <span className="brand-dot">.</span></span><span>Workouts para evoluir, todos os dias.</span></footer>
         </div>
       </main>
     </div>

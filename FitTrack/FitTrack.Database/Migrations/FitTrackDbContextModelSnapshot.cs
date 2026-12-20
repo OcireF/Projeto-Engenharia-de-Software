@@ -40,7 +40,7 @@ namespace FitTrack.Database.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("WorkoutId")
+                    b.Property<int?>("WorkoutId")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
@@ -454,6 +454,13 @@ namespace FitTrack.Database.Migrations
                     b.HasDiscriminator().HasValue("Cliente");
                 });
 
+            modelBuilder.Entity("FitTrack.Database.Models.Utilizadores.GestorSistema", b =>
+                {
+                    b.HasBaseType("FitTrack.Database.Models.Utilizadores.Utilizador");
+
+                    b.HasDiscriminator().HasValue("GestorSistema");
+                });
+
             modelBuilder.Entity("FitTrack.Database.Models.Utilizadores.PersonalTrainer", b =>
                 {
                     b.HasBaseType("FitTrack.Database.Models.Utilizadores.Utilizador");
@@ -472,8 +479,7 @@ namespace FitTrack.Database.Migrations
                     b.HasOne("FitTrack.Database.Models.Workout", "Workout")
                         .WithMany()
                         .HasForeignKey("WorkoutId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Cliente");
 

@@ -25,7 +25,8 @@ namespace FitTrack.Database.Models.Templates
         [Range(1, int.MaxValue)]
         public int Meta { get; set; }   // R25: número de workouts
 
-        // R26: o progresso é calculado a partir dos guardados dos "ExecucaoWorkout" guardados no historico
+        // R25 (parcial): os limites existem no modelo, mas não há criação/modificação/remoção via backend.
+        // R26 (não implementado): falta calcular progresso automático a partir do histórico e prazo.
 
         public Cliente Cliente { get; set; } = null!;
     }

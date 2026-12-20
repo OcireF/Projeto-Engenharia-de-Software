@@ -47,5 +47,11 @@ namespace FitTrack.Database.Repositories
                 .Where(w => w.Publico == true || w.PersonalTrainerId == ptId)
                 .ToListAsync();
         }
+
+        public async Task<bool> ExercicioEstaEmUso(int exercicioId)
+        {
+            return await DataBase.AnyAsync(w =>
+                w.Exercicios.Any(ew => ew.ExercicioId == exercicioId));
+        }
     }
 }

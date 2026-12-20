@@ -9,6 +9,7 @@ using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// R4: HTTPS/TLS configurado com UseHttpsRedirection; depende da configuração HTTPS do servidor em produção.
 var connectionString = builder.Configuration.GetConnectionString("FitTrack");
 if (string.IsNullOrWhiteSpace(connectionString))
 {
@@ -18,6 +19,9 @@ if (string.IsNullOrWhiteSpace(connectionString))
 
 builder.Services.AddDbContext<FitTrackDbContext>(options =>
     options.UseNpgsql(connectionString));
+// R1 (parcial): ASP.NET Identity valida e normaliza emails, mas o formulário também deve impor formato válido.
+// R2/R3: ASP.NET Identity aplica política de password e guarda PasswordHash com salt; não foram alterados na aplicação.
+// R6/R7 (não implementados): falta bloquear uma conta desativada e configurar 3 tentativas/15 minutos.
 builder.Services.AddIdentityApiEndpoints<Utilizador>()
     .AddRoles<IdentityRole<int>>()
     .AddEntityFrameworkStores<FitTrackDbContext>();
@@ -94,7 +98,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseAuthentication();
-app.UseAuthorization();
+app.UseAuthorization(); // R5: os controladores limitam o acesso por roles; o redirecionamento funcional é feito no cliente.
 
 app.MapGroup("/api/auth").MapIdentityApi<Utilizador>();
 app.MapControllers();

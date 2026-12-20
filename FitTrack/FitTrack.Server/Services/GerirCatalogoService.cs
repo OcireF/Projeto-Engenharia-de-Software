@@ -65,8 +65,8 @@ namespace FitTrack.Server.Services
             var exe = await GetExercicioPtById(exeId, ptId);
 
             // R12: não pode ser removido se estiver em algum workout
-            /*if (ExeRep.EstaEmWorkout(exe.Id))
-                throw new InvalidOperationException("O exercício está incluído em workouts e não pode ser removido");*/
+            if (await WorkRep.ExercicioEstaEmUso(exe.Id))
+                throw new InvalidOperationException("O exercício está incluído em workouts e não pode ser removido");
 
             await ExeRep.Delete(exe);
         }
@@ -81,9 +81,10 @@ namespace FitTrack.Server.Services
             if (work.PersonalTrainerId != ptId && !work.Publico) throw new InvalidOperationException("O pt não tem acesso a este Workout");
             return new WorkoutDto(work);
         }
-        public async Task<List<Workout>> GetWorkoutsPt(int ptId)
+        public async Task<List<WorkoutDto>> GetWorkoutsPt(int ptId)
         {
-            return await WorkRep.GetAllWorkoutsFromPt(ptId);
+            var workouts = await WorkRep.GetAllWorkoutsFromPt(ptId);
+            return workouts.Select(workout => new WorkoutDto(workout)).ToList();
         }
         public async Task<WorkoutDto> CreateWorkoutPt(int ptId, CriarWorkoutDto dto)
         {

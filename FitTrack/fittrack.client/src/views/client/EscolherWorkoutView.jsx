@@ -5,7 +5,7 @@ import { Alert, EmptyState, Loading, PageHeading } from '../../components/Ui.jsx
 function WorkoutCard({ workout, onComplete, completing }) {
   return (
     <article className="workout-card">
-      <div className="workout-card-top"><span className="category-pill">{workout.categoria || 'Treino'}</span><span className={workout.publico ? 'visibility-pill public' : 'visibility-pill'}>{workout.publico ? 'Público' : 'Do teu PT'}</span></div>
+      <div className="workout-card-top"><span className="category-pill">{workout.categoria || 'Workout'}</span><span className={workout.publico ? 'visibility-pill public' : 'visibility-pill'}>{workout.publico ? 'Público' : 'Do teu PT'}</span></div>
       <h3>{workout.nome}</h3>
       <p className="muted workout-description">{workout.descricao || 'Sem descrição.'}</p>
       <div className="exercise-list">
@@ -16,7 +16,7 @@ function WorkoutCard({ workout, onComplete, completing }) {
             <span className="muted">{exercise.series} séries{exercise.repeticoes ? ` · ${exercise.repeticoes} rep.` : ''}{exercise.duracaoSegundos ? ` · ${exercise.duracaoSegundos}s` : ''}</span>
           </div>
         ))}
-        {(workout.exercicios || []).length === 0 && <p className="muted small">Este treino ainda não tem exercícios.</p>}
+        {(workout.exercicios || []).length === 0 && <p className="muted small">Este Workout ainda não tem exercícios.</p>}
       </div>
       <button className="button button-primary button-wide" type="button" onClick={() => onComplete(workout)} disabled={completing}>
         {completing ? 'A guardar...' : 'Marcar como concluído'} <span aria-hidden="true">✓</span>
@@ -58,7 +58,7 @@ export default function EscolherWorkoutView({ token, onNotify }) {
     try {
       const workout = await apiRequest('/cliente/workouts/random', { token });
       setWorkouts((current) => current.some((item) => item.id === workout.id) ? current : [workout, ...current]);
-      onNotify(`Sugestão de treino: ${workout.nome}`);
+      onNotify(`Sugestão de Workout: ${workout.nome}`);
     } catch (requestError) {
       setError(requestError.message);
     }
@@ -69,7 +69,7 @@ export default function EscolherWorkoutView({ token, onNotify }) {
     setError('');
     try {
       await apiRequest(`/cliente/historico/${workout.id}`, { method: 'POST', token });
-      onNotify(`Treino "${workout.nome}" registado no histórico.`);
+      onNotify(`Workout "${workout.nome}" registado no histórico.`);
     } catch (requestError) {
       setError(requestError.message);
     } finally {
@@ -79,10 +79,10 @@ export default function EscolherWorkoutView({ token, onNotify }) {
 
   return (
     <section>
-      <PageHeading eyebrow="O teu plano" title="Escolher treino" description="Encontra o próximo treino e regista a tua evolução." action={<button className="button button-dark" type="button" onClick={getRandomWorkout}>Surpreende-me <span aria-hidden="true">✦</span></button>} />
+      <PageHeading eyebrow="O teu plano" title="Escolher Workout" description="Encontra o próximo Workout e regista a tua evolução." action={<button className="button button-dark" type="button" onClick={getRandomWorkout}>Surpreende-me <span aria-hidden="true">✦</span></button>} />
       <Alert>{error}</Alert>
-      {ptError && <Alert tone="info">Treinos do Personal Trainer indisponíveis: {ptError}</Alert>}
-      {loading ? <Loading label="A carregar treinos..." /> : workouts.length === 0 ? <EmptyState title="Ainda não há treinos disponíveis">Quando o teu Personal Trainer publicar um treino, ou houver treinos públicos, vão aparecer aqui.</EmptyState> : (
+      {ptError && <Alert tone="info">Workouts do Personal Trainer indisponíveis: {ptError}</Alert>}
+      {loading ? <Loading label="A carregar Workouts..." /> : workouts.length === 0 ? <EmptyState title="Ainda não há Workouts disponíveis">Quando o teu Personal Trainer publicar um Workout, ou houver Workouts públicos, vão aparecer aqui.</EmptyState> : (
         <div className="workout-grid">{workouts.map((workout) => <WorkoutCard key={workout.id} workout={workout} onComplete={completeWorkout} completing={completing === workout.id} />)}</div>
       )}
     </section>
